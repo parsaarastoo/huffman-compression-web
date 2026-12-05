@@ -105,6 +105,8 @@ function deserializeTree(reader: BitReader): HuffmanNode {
 
   function readNode(): HuffmanNode {
     nodeCount++;
+    const currentId = nodeCount;
+
     if (nodeCount > MAX_TREE_NODES) {
       throw new Error("Corrupted Huffman tree structure.");
     }
@@ -116,7 +118,7 @@ function deserializeTree(reader: BitReader): HuffmanNode {
         throw new Error("Invalid character code in Huffman tree.");
       }
       return {
-        id: `d-leaf-${nodeCount}`,
+        id: `d-leaf-${currentId}`,
         char: String.fromCharCode(charCode),
         left: null,
         right: null,
@@ -126,7 +128,7 @@ function deserializeTree(reader: BitReader): HuffmanNode {
     const left = readNode();
     const right = readNode();
     return {
-      id: `d-node-${nodeCount}`,
+      id: `d-node-${currentId}`,
       char: null,
       left,
       right,

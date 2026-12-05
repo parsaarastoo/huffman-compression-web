@@ -64,4 +64,20 @@ describe("Huffman Codec", () => {
     badPadding[4] = 9;
     expect(() => decompress(badPadding)).toThrow();
   });
+
+  it("assigns unique node IDs to all deserialized tree nodes", () => {
+    const input = "Huffman coding assigns unique IDs to every node 2026";
+    const decompressed = decompress(compress(input).binary);
+
+    const ids: string[] = [];
+    const collect = (node: typeof decompressed.tree | null) => {
+      if (!node) return;
+      ids.push(node.id);
+      collect(node.left);
+      collect(node.right);
+    };
+    collect(decompressed.tree);
+
+    expect(new Set(ids).size).toBe(ids.length);
+  });
 });
