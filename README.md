@@ -1,5 +1,7 @@
 # Huffman Compression & Decompression
 
+**Live Demo:** [https://huffman-compression-web.vercel.app/](https://huffman-compression-web.vercel.app/)
+
 A web application that performs lossless binary text compression and decompression using Huffman coding. It encodes alphanumeric strings (`a-z`, `A-Z`, `0-9`, and space) into self-contained `.huff` binary files and restores them with zero data loss.
 
 ## Features
